@@ -14,7 +14,7 @@ const ELEMENTS = {
   s: [
     ['Py', 'Python', 3, 1, 1, 'Analysis, pipelines and ML'],
     ['R', 'R', 3, 1, 18, 'Bioconductor, Seurat, ggplot2, tidyverse'],
-    ['Sq', 'SQL', 2, 2, 1, 'Oracle SQL and PostgreSQL'],
+    ['Sq', 'SQL', 2, 2, 1, 'PostgreSQL, Oracle SQL and SQLite: clinical NGS LIMS and QC databases'],
     ['Gi', 'Git', 2, 2, 2, 'Version control'],
     ['Jv', 'Java', 2, 3, 1, 'Spring Boot services'],
     ['Ts', 'TypeScript', 2, 3, 2, 'Angular front ends and REST integrations'],
@@ -22,7 +22,7 @@ const ELEMENTS = {
     ['Ng', 'Angular', 2, 4, 2, 'Map Catalog UI at Cencora'],
     ['Sb', 'Spring Boot', 2, 5, 1, 'Map Catalog backend at Cencora'],
     ['Rs', 'Rust', 1, 5, 2, 'CellChatR, doublet-rs, gliph2-rs, scqc'],
-    ['Rp', 'R package development', 2, 6, 1, 'CellChatR, published on R-universe'],
+    ['Rp', 'R package development', 2, 6, 1, 'doubletrs on CRAN, CellChatR on R-universe'],
     ['Bc', 'Bioconductor packaging', 2, 6, 2, 'CellChatR submitted to Bioconductor'],
     ['Sy', 'Shiny', 2, 7, 1, 'Interactive R apps'],
     ['Te', 'pytest / testthat', 2, 7, 2, 'Unit testing in Python and R'],
