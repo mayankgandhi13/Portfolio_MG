@@ -6,7 +6,7 @@ const BLOCKS = {
   s: { label: 'Software', color: 'var(--c2)', note: 'Languages & engineering' },
   d: { label: 'Bioinformatics', color: 'var(--c1)', note: 'Omics analysis' },
   p: { label: 'Pipelines & systems', color: 'var(--c6)', note: 'Workflows, HPC, cloud, AI platforms' },
-  f: { label: 'ML & AI', color: 'var(--c3)', note: 'Deep learning, modeling & evaluation' },
+  f: { label: 'ML, stats & viz', color: 'var(--c3)', note: 'Machine learning, statistics, modeling & visualization' },
 }
 
 // [symbol, name, level, row, col, detail?]
@@ -14,18 +14,18 @@ const ELEMENTS = {
   s: [
     ['Py', 'Python', 3, 1, 1, 'Analysis, pipelines and ML'],
     ['R', 'R', 3, 1, 18, 'Bioconductor, Seurat, ggplot2, tidyverse'],
-    ['Sq', 'SQL', 2, 2, 1, 'PostgreSQL, Oracle SQL and SQLite: clinical NGS LIMS and QC databases'],
+    ['Sq', 'SQL', 3, 2, 1, 'PostgreSQL with schema migrations (LLM agent data layer at Century), Oracle, SQLite'],
     ['Gi', 'Git', 2, 2, 2, 'Version control'],
     ['Jv', 'Java', 2, 3, 1, 'Spring Boot services'],
     ['Ts', 'TypeScript', 2, 3, 2, 'Angular front ends and REST integrations'],
     ['Ap', 'REST APIs', 2, 4, 1, 'EDI/API integrations at Cencora'],
     ['Ng', 'Angular', 2, 4, 2, 'Map Catalog UI at Cencora'],
     ['Sb', 'Spring Boot', 2, 5, 1, 'Map Catalog backend at Cencora'],
-    ['Rs', 'Rust', 1, 5, 2, 'CellChatR, doublet-rs, gliph2-rs, scqc'],
-    ['Rp', 'R package development', 2, 6, 1, 'doubletrs on CRAN, CellChatR on R-universe'],
-    ['Bc', 'Bioconductor packaging', 2, 6, 2, 'CellChatR submitted to Bioconductor'],
+    ['Rs', 'Rust', 2, 5, 2, 'cellchatr, doubletrs, gliph2-rs, scqc and the Seqly.bio engine'],
+    ['Rp', 'R package development', 3, 6, 1, 'doubletrs published on CRAN'],
+    ['Bc', 'Bioconductor packaging', 2, 6, 2, 'cellchatr accepted into Bioconductor (Nov 2026), S4 methods'],
     ['Sy', 'Shiny', 2, 7, 1, 'Interactive R apps'],
-    ['Te', 'pytest / testthat', 2, 7, 2, 'Unit testing in Python and R'],
+    ['Te', 'pytest / testthat', 2, 7, 2, 'Unit testing in Python and R; ruff and mypy'],
   ],
   d: [
     ['Se', 'Seurat', 3, 4, 3, 'QC, integration, clustering, annotation'],
@@ -33,8 +33,8 @@ const ELEMENTS = {
     ['Sv', 'scVI', 2, 4, 5, 'Probabilistic single-cell integration'],
     ['Hm', 'Harmony', 2, 4, 6, 'Batch correction'],
     ['Bi', 'Batch-aware integration', 3, 4, 7, 'Reference atlas engineering'],
-    ['Ra', 'Reference atlases', 3, 4, 8, 'Built at Century Therapeutics'],
-    ['Cg', 'CELLxGENE', 2, 4, 9, 'Public single-cell data and exploration'],
+    ['Ra', 'Reference atlases', 3, 4, 8, 'Built at Century; reference resolution drives deconvolution accuracy'],
+    ['Cg', 'CELLxGENE', 2, 4, 9, 'Atlas viewer proxied into the Century data portal'],
     ['Cr', 'Cell Ranger', 2, 4, 10, '10x single-cell processing'],
     ['Gp', 'scGPT', 1, 4, 11, 'Single-cell foundation model'],
     ['Gf', 'Geneformer', 1, 4, 12, 'Single-cell foundation model'],
@@ -43,9 +43,9 @@ const ELEMENTS = {
     ['Xe', 'Xenium', 2, 5, 5, 'In situ spatial transcriptomics'],
     ['Cl', 'cell2location', 2, 5, 6, 'Spatial cell-type mapping'],
     ['Sd', 'Squidpy', 1, 5, 7, 'Spatial analysis in Python'],
-    ['Mu', 'MuSiC', 3, 5, 8, 'Pancreatic islet deconvolution'],
+    ['Mu', 'MuSiC / MuSiC2', 3, 5, 8, 'Islet deconvolution; benchmarked at Century'],
     ['Cx', 'CIBERSORTx', 2, 5, 9, 'GTEx liver deconvolution'],
-    ['Bp', 'BayesPrism', 2, 5, 10, 'GTEx liver deconvolution'],
+    ['Bp', 'BayesPrism', 2, 5, 10, 'GTEx liver and Century benchmarks'],
     ['Lm', 'limma', 3, 5, 11, 'NeuroExprViz, COPD-TX'],
     ['Ds', 'DESeq2', 3, 5, 12, 'Bulk differential expression'],
     ['Cp', 'clusterProfiler', 3, 6, 3, 'Enrichment for NeuroExprViz and COPD-TX'],
@@ -61,31 +61,39 @@ const ELEMENTS = {
     ['Ba', 'SAMtools & BAM', 2, 7, 3, 'SAM/BAM processing'],
     ['Gk', 'GATK', 1, 7, 4, 'Variant calling'],
     ['Fq', 'FastQC', 2, 7, 5, 'Read QC'],
-    ['Tm', 'Trimmomatic', 2, 7, 6, 'Read trimming'],
+    ['Ka', 'Kallisto', 2, 7, 6, 'Pseudoalignment with tximport'],
     ['Iv', 'IGV', 3, 7, 7, 'Genome browser'],
+    ['Cc', 'CellChat', 3, 7, 8, 'iPSC differentiation timecourse at Century'],
+    ['Er', 'edgeR', 2, 7, 9, 'Bulk differential expression'],
+    ['Pq', 'pydeseq2', 2, 7, 10, 'SeqSentinel planted-bug benchmark'],
+    ['Dw', 'DWLS, AutoGeneS, Bisque', 2, 7, 11, 'Five-method deconvolution benchmark at Century'],
+    ['Gl', 'GLIPH2', 2, 7, 12, 'TCR CDR3 clustering; gliph2-rs'],
   ],
   p: [
-    ['Nf', 'Nextflow', 2, 2, 13],
-    ['Sm', 'Snakemake', 2, 2, 14],
+    ['Nf', 'Nextflow', 2, 2, 13, 'DSL2; nextflow-fastq-qc'],
+    ['Nc', 'nf-core & MultiQC', 2, 2, 14, 'Workflow standards and QC reports'],
     ['Sl', 'SLURM', 2, 2, 15, 'Job scheduling on HPC'],
     ['Hc', 'HPC clusters', 2, 2, 16, 'Northeastern Discovery cluster'],
     ['Sh', 'Bash', 3, 2, 17, 'Unix scripting and HPC jobs'],
     ['Lx', 'Linux', 2, 2, 18],
     ['Dk', 'Docker', 2, 3, 13, 'Reproducible containers'],
-    ['Si', 'Singularity', 1, 3, 14, 'Containers on HPC'],
-    ['Cd', 'Conda', 2, 3, 15, 'Environments and Bioconda'],
-    ['Aw', 'AWS', 2, 3, 16, 'EC2, S3, IAM'],
+    ['Si', 'Singularity / Apptainer', 2, 3, 14, 'Containers on HPC; also Podman'],
+    ['Cd', 'Conda / uv', 2, 3, 15, 'Environments and Bioconda'],
+    ['Aw', 'AWS', 2, 3, 16, 'EC2, EFS, S3; NGS pipelines at Century'],
     ['Ci', 'CI/CD', 1, 3, 17, 'Automated testing and deployment'],
     ['Rw', 'Reproducible workflows', 2, 3, 18],
-    ['Bk', 'Benchmarking', 2, 4, 13, 'Deconvolution method selection at Century'],
+    ['Bk', 'Benchmarking', 3, 4, 13, 'Deconvolution methods at Century; planted-bug benchmark for SeqSentinel'],
     ['Gr', 'Ground-truth simulation', 2, 4, 14, 'Synthetic bulk mixtures of known proportions'],
     ['Ry', 'rayon', 2, 4, 15, 'Parallel Rust'],
     ['Ex', 'extendr', 2, 4, 16, 'Rust ↔ R bindings'],
     ['Po', 'PyO3', 1, 4, 17, 'Rust ↔ Python bindings'],
-    ['Ag', 'Agentic analysis', 2, 4, 18, 'Internal AI platform at Century'],
-    ['Ll', 'LLM interpretation', 2, 5, 13, 'Expression data for non-computational scientists'],
+    ['Ae', 'LLM agent evaluation', 2, 4, 18, 'With/without eval suite that showed a 2×+ pass-rate gain at Century'],
+    ['So', 'Structured outputs', 2, 5, 13, 'Schema-validated LLM extraction (Bloodwork to Action)'],
     ['Ai', 'LLM APIs', 2, 5, 14, 'Claude and OpenAI APIs'],
     ['Mc', 'MCP', 2, 5, 15, 'Model Context Protocol tools for agents'],
+    ['Ck', 'Claude Code', 2, 5, 16, 'Agentic coding'],
+    ['Wa', 'WebAssembly', 1, 5, 17, 'Rust engine for Seqly.bio'],
+    ['Fa', 'FastAPI', 2, 5, 18, 'Bloodwork to Action backend'],
   ],
   f: [
     ['Pt', 'PyTorch', 2, 9, 4],
@@ -100,12 +108,18 @@ const ELEMENTS = {
     ['Us', 'Unsupervised learning', 2, 9, 13],
     ['Dr', 'Dimensionality reduction', 2, 9, 14, 'PCA, UMAP'],
     ['En', 'Ensemble methods', 1, 9, 15],
-    ['Im', 'Interpretable ML', 1, 9, 16, 'Predicting biological readouts at Century'],
-    ['Xp', 'SHAP', 1, 9, 17, 'Explainability'],
+    ['Im', 'Interpretable ML', 2, 9, 16, 'Ablations and SHAP in AMR-Fusion'],
+    ['Xp', 'SHAP', 2, 9, 17, 'Explainability'],
     ['Au', 'AUC-ROC', 2, 10, 4, 'Model evaluation'],
     ['F1', 'F1 score', 2, 10, 5, 'Model evaluation'],
     ['Tb', 'Tableau', 2, 10, 6, 'GSG finance dashboards'],
     ['Pb', 'Power BI', 1, 10, 7],
+    ['Pl', 'Plotly', 3, 10, 8, 'Python and Plotly.js dashboards'],
+    ['Rx', 'Reflex', 2, 10, 9, 'Omics section of the Century data portal'],
+    ['Gg', 'ggplot2', 3, 10, 10],
+    ['Fd', 'FDR control', 3, 10, 11, 'Multiple-testing correction'],
+    ['Sw', 'Survey-weighted estimation', 2, 10, 12, 'NHANES analysis'],
+    ['Od', 'ODE modeling', 2, 10, 13, "HillTau and FindSim; Parkinson's synapses at NCBS-TIFR"],
   ],
 }
 
@@ -140,7 +154,7 @@ export default function Skills() {
     <section id="skills" className="section">
       <div className="wrap">
         <h2 className="h2 big">Periodic table of skills</h2>
-        <p className="intro">Every tool I work with, arranged like the elements. Each block is one area: s for software, d for bioinformatics, p for pipelines, f for ML. Hover or tap an element.</p>
+        <p className="intro">Every tool I work with, arranged like the elements. Each block is one area: s for software, d for bioinformatics, p for pipelines and AI tooling, f for ML, statistics and visualization. Hover or tap an element.</p>
 
         <div className="ptable" onMouseLeave={() => setActive(null)}>
           {/* detail panel sits in the gap above the d-block, like the legend on a real table */}
@@ -202,7 +216,7 @@ export default function Skills() {
           <div className="pt-blocklabel" style={{ gridRow: 8, gridColumn: '1 / 3', '--dom': BLOCKS.s.color }}>s · Software</div>
           <div className="pt-blocklabel" style={{ gridRow: 8, gridColumn: '3 / 13', '--dom': BLOCKS.d.color }}>d · Bioinformatics</div>
           <div className="pt-blocklabel" style={{ gridRow: 6, gridColumn: '13 / 19', '--dom': BLOCKS.p.color }}>p · Pipelines & systems</div>
-          <div className="pt-blocklabel" style={{ gridRow: '9 / 11', gridColumn: '1 / 4', '--dom': BLOCKS.f.color, alignSelf: 'center' }}>f · ML & AI</div>
+          <div className="pt-blocklabel" style={{ gridRow: '9 / 11', gridColumn: '1 / 4', '--dom': BLOCKS.f.color, alignSelf: 'center' }}>f · ML, stats & viz</div>
         </div>
 
         {/* small screens: same elements, grouped by block */}

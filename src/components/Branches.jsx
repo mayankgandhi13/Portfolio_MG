@@ -4,17 +4,17 @@ import { useState } from 'react'
 // Branches alternate above and below the trunk, in date order.
 const BRANCHES = [
   { id: 'microlabs', org: 'Micro Labs', years: '2022', brought: 'Pharma QA & bench testing', color: 'var(--c5)', side: -1,
-    story: 'Hands-on HPLC, GC, FTIR and dissolution testing showed me how lab data is produced and how QA judges it. That QA lens is half of my role at Century.' },
+    story: 'Hands-on HPLC, GC, FTIR and dissolution testing showed me how lab data is produced and how QA judges it. That habit of asking whether a result can be trusted is how I approach every analysis.' },
   { id: 'ncbs', org: 'NCBS-TIFR', years: '2023', brought: 'Modeling & validation', color: 'var(--c2)', side: 1,
-    story: "ODE models of Parkinson's synapses, validated against curated experiments with FindSim. Testing against known answers is the same idea behind the ground-truth benchmarking I do at Century." },
+    story: "ODE models of Parkinson's synapses, validated against curated experiments with FindSim. Testing against known answers is the same idea behind the method benchmarks and agent evaluations I ran at Century." },
   { id: 'letsexcel', org: "Let's Excel", years: '2023–24', brought: 'Python & pharma analytics', color: 'var(--c6)', side: -1,
     story: 'Python for DataPandit, a predictive analytics platform for pharma quality management: data science applied to the same quality problems I had seen at Micro Labs.' },
   { id: 'cencora', org: 'Cencora', years: '2025', brought: 'Production software & QC', color: 'var(--c4)', side: 1,
-    story: 'Shipping an Angular and Spring Boot app with SQL-driven data mapping and automated QC reports. It is why I build pipelines as software other people can use.' },
+    story: 'Shipping an Angular and Spring Boot app with SQL-driven data mapping and automated QC reports. It is why I build pipelines, dashboards and packages as software other people can use.' },
 ]
 const NOW = {
-  id: 'century', org: 'Century Therapeutics', years: '2026–now', brought: 'Comp bio + QA', color: 'var(--c1)',
-  story: 'Bulk RNA-seq deconvolution for cell-therapy QA: lab context, modeling and validation, data science and software engineering, all in one role.',
+  id: 'century', org: 'Century Therapeutics', years: 'Jun–Dec 2026', brought: 'Comp bio + AI', color: 'var(--c1)',
+  story: 'Single-cell, bulk and spatial analysis, deconvolution benchmarks, omics dashboards and a reference-data layer for an LLM agent: lab context, validation, data science and software engineering in one role.',
 }
 
 const W = 1000, H = 360, TRUNK = 175, LANE = 8
@@ -50,7 +50,7 @@ export default function Branches() {
   return (
     <figure className="figure branches" onMouseLeave={() => setActive(null)}>
       <div className="br-scroll">
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Four earlier roles drawn as branches that merge into my current role at Century Therapeutics">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Four earlier roles drawn as branches that merge into my most recent role at Century Therapeutics">
           {BRANCHES.map((b, i) => {
             const { sx, sy, d } = branchPath(b, i)
             const dim = active && active !== b.id && active !== NOW.id
@@ -71,7 +71,7 @@ export default function Branches() {
             aria-label={`${NOW.org}, ${NOW.years}. Jump to details.`} {...target(NOW.id)}>
             <circle cx={END_X + 34} cy={TRUNK} r="34" className="br-now-ring" />
             <circle cx={END_X + 34} cy={TRUNK} r="26" className="br-now-core" />
-            <text x={END_X + 34} y={TRUNK + 4} textAnchor="middle" className="br-now-label">NOW</text>
+            <text x={END_X + 34} y={TRUNK + 4} textAnchor="middle" className="br-now-label">LATEST</text>
             <text x={END_X + 68} y={TRUNK - 52} textAnchor="end" className="br-org">{NOW.org}</text>
             <text x={END_X + 68} y={TRUNK + 62} textAnchor="end" className="br-years">{NOW.years}</text>
           </g>
@@ -80,7 +80,7 @@ export default function Branches() {
       <figcaption aria-live="polite">
         {cur
           ? <><b>{cur.org}, {cur.years}.</b> {cur.story} <a href={'#job-' + cur.id}>Details ↓</a></>
-          : <>Every role I have had is a branch feeding the one I am in now. Hover a branch to see what it brought; click it to jump to the details.</>}
+          : <>Every role I have had is a branch feeding my most recent one. Hover a branch to see what it brought; click it to jump to the details.</>}
       </figcaption>
     </figure>
   )

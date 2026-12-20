@@ -3,30 +3,92 @@ import Icon, { hasIcon } from './Icon'
 
 const projects = [
   {
+    type: 'RNA-seq, LLM agents',
+    name: 'SeqSentinel',
+    status: 'in-progress',
+    stats: [{ v: '110 / 128', l: 'Planted bugs that changed conclusions' }, { v: '0', l: 'False alarms on clean controls' }],
+    fullName: 'SeqSentinel — Catching Silent Errors in Genomics Analyses',
+    desc: 'A research prototype that detects silent scientific errors in bulk RNA-seq analyses: code that runs and gives plausible output while the conclusions are wrong, such as normalized counts passed to DESeq2, swapped samples, uncorrected p-values, gene names turned into dates, flipped contrasts and unmodelled batch effects. It combines static code analysis, input-data checks and an optional Claude agent with data tools, tested on a planted-bug benchmark (148 cases, 20 clean controls) where every bug runs beside its clean twin in pydeseq2. LLM baselines are pre-registered with a held-out test split.',
+    stack: ['Python', 'pydeseq2', 'Claude API', 'pytest', 'ruff', 'mypy'],
+    lines: [
+      '> Static analysis of the analysis code...',
+      '> Input-data checks: counts, samples, contrasts...',
+      '> Optional Claude agent with data tools...',
+      '> Planted-bug benchmark: 148 cases vs. clean twins...',
+      '> Pre-registered LLM baselines on a held-out split',
+      '⚙ Work in progress.',
+    ],
+  },
+  {
+    type: 'Clinical decision support, LLM',
+    name: 'Bloodwork-to-Action',
+    stats: [{ v: '79%', l: 'US adults with prediabetes-range A1c never told (NHANES)' }],
+    fullName: 'Bloodwork to Action — Guideline-Cited Diabetes Follow-Up Plans',
+    desc: 'Sundai × MIT Hack Day team project (Nov–Dec 2026): turns a blood panel into a ranked, dated follow-up plan with a guideline citation on every action. I built the core backend: lab-value normalization (CKD-EPI 2021 eGFR), a rule engine covering ADA, USPSTF, KDIGO and AHA/ACC guidelines, FastAPI endpoints, and an LLM grader that scores clinicians\' free-text plans with structured outputs.',
+    stack: ['Python', 'FastAPI', 'pandas', 'scikit-learn', 'Claude API', 'NHANES', 'pytest'],
+    lines: [
+      '> Normalizing lab values and units (CKD-EPI 2021 eGFR)...',
+      '> Evaluating ADA, USPSTF, KDIGO, AHA/ACC rules...',
+      '> Ranking and dating follow-up actions...',
+      '> Grading free-text plans with structured outputs...',
+      '✓ Every action cites its guideline.',
+    ],
+  },
+  {
+    type: 'NGS pipelines, Nextflow',
+    name: 'nextflow-fastq-qc',
+    fullName: 'nextflow-fastq-qc — FASTQ Quality Control in Nextflow',
+    desc: 'A Nextflow DSL2 pipeline that computes per-sample FASTQ statistics (read count, length, GC content, mean Phred quality, and percent of bases above a quality threshold) from a samplesheet, summarizes them into a TSV and HTML report, and optionally runs FastQC and MultiQC.',
+    stack: ['Nextflow', 'Python', 'FastQC', 'MultiQC', 'Docker', 'Conda'],
+    lines: [
+      '> Reading samplesheet...',
+      '> Per-sample read, length, GC and Phred stats...',
+      '> Optional FastQC and MultiQC...',
+      '> Summarizing to TSV and HTML report...',
+      '✓ QC report written.',
+    ],
+  },
+  {
+    type: 'Education, Rust + WebAssembly',
+    name: 'Seqly.bio',
+    status: 'in-progress',
+    fullName: 'Seqly.bio — Bioinformatics Learning Games',
+    desc: 'A platform where students learn bioinformatics through games that simulate real analyses, from restriction digests to DESeq2 and scRNA-seq, each ending with the real code. I built the Rust simulation engine, compiled to WebAssembly, with two deterministic games that match natively and in WASM, property tests across 150 seeds, and a CI content checker.',
+    stack: ['Rust', 'WebAssembly', 'serde', 'Property testing', 'CI/CD'],
+    lines: [
+      '> Rust simulation engine...',
+      '> Compiling to WebAssembly...',
+      '> Native vs. WASM determinism check...',
+      '> Property tests across 150 seeds...',
+      '⚙ Work in progress.',
+    ],
+  },
+  {
     type: 'R package, Rust',
-    name: 'CellChatR',
-    fullName: 'CellChatR — Rust Rewrite of CellChat',
-    desc: 'Rebuilt the core cell-cell communication inference engine of CellChat (R) in Rust, cutting compute overhead by parallelizing signalling-pathway computations with rayon. Exposed through extendr bindings as a drop-in upgrade for existing R workflows; submitted to Bioconductor.',
-    stack: ['Rust', 'rayon', 'extendr', 'R', 'Bioconductor'],
+    name: 'cellchatr',
+    fullName: 'cellchatr — Fast Ligand-Receptor Screening in Rust, on Bioconductor',
+    desc: "Grew out of my cell-cell communication pipeline at Century, where CellChat's pre-processing was the bottleneck. Reimplements those steps in Rust: subsetting to ligand-receptor genes, a one-sided Wilcoxon test for over-expressed genes, and ligand-receptor pair matching. Works standalone with any ligand-receptor table, including CellChatDB. Accepted into Bioconductor in November 2026 after formal code review, during which I added S4 methods for SummarizedExperiment and SingleCellExperiment, caught and fixed a two-sided vs. one-sided test bug, and added unit tests that check results against R's wilcox.test.",
+    stack: ['Rust', 'extendr', 'R', 'Bioconductor', 'S4', 'SingleCellExperiment'],
     color: '#3d9eff',
     github: 'https://github.com/mayankgandhi13/cellchatr',
-    live: 'https://mayankgandhi13.r-universe.dev',
-    liveLabel: 'R-universe',
+    live: 'https://bioconductor.org/packages/cellchatr',
+    liveLabel: 'Bioconductor',
     lines: [
-      '> Loading CellChat signalling DB...',
-      '> Compiling Rust engine (rayon)...',
-      '> Parallelizing pathway computations...',
-      '> Exposing via extendr bindings...',
-      '✓ Drop-in R upgrade ready.',
+      '> Subsetting to ligand-receptor genes...',
+      '> One-sided Wilcoxon test per cell group (Rust)...',
+      '> Matching ligand-receptor pairs...',
+      '> S4 methods for SingleCellExperiment...',
+      '> Checking results against wilcox.test...',
+      '✓ Accepted into Bioconductor.',
     ],
   },
   {
     type: 'Single-cell, Rust',
     name: 'doublet-rs',
     stats: [{ v: '504,717', l: 'Cells matching DoubletFinder exactly' }, { v: '10–20×', l: 'Faster kNN scoring step' }],
-    fullName: 'doublet-rs — DoubletFinder in Rust, on CRAN',
-    desc: "Rust reimplementation of DoubletFinder's core engine, published on CRAN as the R package doubletrs. It is a drop-in replacement (same functions and arguments) that reproduces DoubletFinder's scores exactly on all 16 datasets of the Xi & Li (2021) doublet benchmark, replacing its dense distance matrix with parallel exact kNN for 1.5–4× faster end-to-end runs. Memory benchmarks are next.",
-    stack: ['Rust', 'rayon', 'sprs', 'extendr', 'PyO3', 'CRAN'],
+    fullName: 'doubletrs — Memory-Efficient DoubletFinder in Rust, on CRAN',
+    desc: "Rust reimplementation of DoubletFinder's core engine, published on CRAN as the R package doubletrs. It is a drop-in replacement (same functions and arguments) that reproduces DoubletFinder's scores exactly on all 16 datasets of the Xi & Li (2021) doublet benchmark, replacing its dense distance matrix with sparse matrices, batched artificial-doublet simulation and parallel kNN search for 1.5–4× faster end-to-end runs. DoubletFinder needs 64 GB+ of memory on large datasets; the goal is to run on a 16 GB laptop, benchmarked on peak memory against the original. R (extendr) and Python (PyO3) bindings.",
+    stack: ['Rust', 'rayon', 'sprs', 'hnsw_rs', 'extendr', 'PyO3', 'CRAN'],
     color: '#00e5b0',
     github: 'https://github.com/mayankgandhi13/doublet-rs',
     live: 'https://CRAN.R-project.org/package=doubletrs',
@@ -63,7 +125,7 @@ const projects = [
     type: 'Deep learning, multi-omics',
     name: 'AMR-Fusion',
     fullName: 'Multi-Omics AMR Prediction',
-    desc: 'Extending Ren et al. (2022) by fusing WGS (FCGR images), pangenome gene content and transcriptomics in an attention-based PyTorch model to predict E. coli resistance to four antibiotics, with SHAP explainability and a 7-model ablation study.',
+    desc: 'Extending Ren et al. (2022) by fusing WGS (64×64 FCGR images), pangenome gene content and transcriptomics in an attention-based PyTorch model to predict E. coli resistance to four antibiotics. The hardest part is honest validation: related isolates share both mutations and resistance, so lineage-aware cross-validation keeps clonal families out of the same folds, with a 7-model ablation and SHAP to see what each data type adds. Trained on a SLURM HPC cluster.',
     stack: ['PyTorch', 'SHAP', 'FCGR', 'Roary', 'DESeq2', 'SLURM'],
     color: '#f472b6',
     status: 'in-progress',
@@ -73,6 +135,7 @@ const projects = [
       '> Branches: WGS | pangenome | RNA-seq',
       '> Attention fusion across omics layers...',
       '> SHAP: which genes drive resistance?',
+      '> Lineage-aware CV: clonal families kept apart...',
       '> Ablation: 7 model variants planned',
       '⚙ Work in progress.',
     ],
@@ -81,7 +144,7 @@ const projects = [
     type: 'Single-cell, Rust',
     name: 'scqc',
     fullName: 'scqc — Single-cell QC in Rust',
-    desc: 'Single-cell RNA-seq quality-control pipeline written in Rust.',
+    desc: 'Single-cell RNA-seq quality control in Rust: reads a count matrix, computes per-cell QC metrics, flags low-quality cells, and writes a filtered matrix ready for Seurat or Scanpy.',
     stack: ['Rust', 'scRNA-seq', 'QC'],
     color: '#00e5b0',
     github: 'https://github.com/mayankgandhi13/scqc',
@@ -97,7 +160,7 @@ const projects = [
     type: 'Deconvolution',
     name: 'pancreas-deconv',
     fullName: 'Pancreatic Islet Deconvolution Pipeline',
-    desc: 'Bulk RNA-seq cell-type deconvolution pipeline using MuSiC/MuSiC2 on public pancreatic islet data, with QC, validation, benchmarking and stacked-bar composition outputs.',
+    desc: 'Bulk RNA-seq cell-type deconvolution with MuSiC/MuSiC2 against a pancreatic islet scRNA-seq reference, including bulk QC, validation and benchmarking, producing per-sample cell-composition outputs.',
     stack: ['MuSiC', 'MuSiC2', 'R', 'Shell', 'Bulk RNA-seq'],
     color: '#a78bfa',
     github: 'https://github.com/mayankgandhi13/pancreas-deconv-pipeline',
@@ -114,7 +177,7 @@ const projects = [
     type: 'Deconvolution',
     name: 'scRef-LiverDeconv',
     fullName: 'GTEx Liver Deconvolution by Age and Sex',
-    desc: 'CIBERSORTx and BayesPrism deconvolution of GTEx liver bulk RNA-seq to characterize age- and sex-related differences in cell composition.',
+    desc: 'Deconvolved GTEx liver bulk RNA-seq against a single-cell reference with CIBERSORTx and BayesPrism, compared the two methods, and characterized how liver cell composition differs by age and sex.',
     stack: ['CIBERSORTx', 'BayesPrism', 'R', 'GTEx'],
     color: '#f472b6',
     github: 'https://github.com/mayankgandhi13/scRef-LiverDeconv',
@@ -270,10 +333,11 @@ const DOMAINS = [
   { id: 'rnaseq', label: 'RNA-seq & single-cell', color: 'var(--c1)' },
   { id: 'rust', label: 'Rust tools', color: 'var(--c2)' },
   { id: 'ml', label: 'Machine learning', color: 'var(--c3)' },
-  { id: 'clinical', label: 'Clinical NGS & SQL', color: 'var(--accent)' },
+  { id: 'clinical', label: 'Clinical & SQL', color: 'var(--accent)' },
+  { id: 'pipelines', label: 'Pipelines & AI tools', color: 'var(--c6)' },
   { id: 'finance', label: 'Biotech finance', color: 'var(--c4)' },
   { id: 'undergrad', label: 'Undergrad research', color: 'var(--c5)' },
-  { id: 'building', label: 'In progress', color: 'var(--c6)' },
+  { id: 'building', label: 'In progress', color: 'var(--muted)' },
 ]
 
 function domainsOf(p) {
@@ -282,7 +346,8 @@ function domainsOf(p) {
   if (p.undergrad) d.push('undergrad')
   if (/single-cell|rna-seq|deconvolution|transcriptomics|R package|immunology/i.test(t)) d.push('rnaseq')
   if (/rust/i.test(t)) d.push('rust')
-  if (/learning/i.test(t)) d.push('ml')
+  if (/learning|llm/i.test(t)) d.push('ml')
+  if (/nextflow|llm|agent/i.test(t)) d.push('pipelines')
   if (/clinical/i.test(t)) d.push('clinical')
   if (/finance/i.test(t)) d.push('finance')
   if (p.status === 'in-progress') d.push('building')
@@ -398,7 +463,7 @@ export default function Projects() {
         <div className="proj-header">
           <div>
             <h2 className="h2 big">Projects</h2>
-            <p className="intro">Pipelines, packages and analyses, my undergraduate wet-lab and docking research, and the Rust and deep learning tools I am building now. Filter by area, or open a card to see its workflow.</p>
+            <p className="intro">Published Rust packages, pipelines, analyses and hackathon builds, my undergraduate wet-lab and docking research, and the tools I am building now. Filter by area, or open a card to see its workflow.</p>
           </div>
           <div className="carousel-ctrl">
             <button type="button" className="round-btn" onClick={() => go(-1)} disabled={pos === 0} aria-label="Previous project">

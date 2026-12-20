@@ -6,13 +6,13 @@ const H = 340
 // Each cluster is a domain of work; each point stands for a tool, method or dataset.
 const clusters = [
   { id: 'rnaseq', label: 'Bulk & single-cell RNA-seq', color: 'var(--c1)', cx: 130, cy: 118, sx: 46, sy: 28, rot: 0.35, n: 110,
-    items: 'Seurat, Scanpy, Squidpy, MuSiC, CIBERSORTx, BayesPrism, limma, DESeq2, clusterProfiler, fgsea, scGPT, Geneformer' },
+    items: 'Seurat, Scanpy, scVI, CellChat, Visium, Xenium, MuSiC2, BayesPrism, DWLS, CIBERSORTx, limma, DESeq2, edgeR, clusterProfiler, fgsea' },
   { id: 'rust', label: 'Rust tooling', color: 'var(--c2)', cx: 305, cy: 92, sx: 30, sy: 19, rot: -0.3, n: 58,
-    items: 'rayon, extendr, PyO3, sprs, hnsw_rs; CellChatR, doublet-rs, gliph2-rs, scqc' },
+    items: 'rayon, extendr, PyO3, sprs, hnsw_rs, WebAssembly; cellchatr (Bioconductor), doubletrs (CRAN), gliph2-rs, scqc, Seqly.bio' },
   { id: 'pipelines', label: 'Pipelines & HPC', color: 'var(--c6)', cx: 256, cy: 210, sx: 36, sy: 20, rot: 0.2, n: 64,
-    items: 'Nextflow, Snakemake, SLURM, Docker, Singularity, AWS, STAR, HISAT2, Salmon, BWA, GATK' },
+    items: 'Nextflow (DSL2), nf-core, MultiQC, SLURM, Docker, Singularity, AWS, PostgreSQL, STAR, Salmon, BWA, GATK' },
   { id: 'ml', label: 'Machine learning & AI', color: 'var(--c3)', cx: 108, cy: 250, sx: 30, sy: 21, rot: -0.5, n: 50,
-    items: 'PyTorch, scikit-learn, SHAP, interpretable ML, ensemble methods, agentic LLM pipelines' },
+    items: 'PyTorch, scikit-learn, SHAP, Claude API, MCP, structured outputs, LLM agent evaluation, scGPT, Geneformer' },
   { id: 'sysbio', label: 'Systems biology', color: 'var(--c4)', cx: 368, cy: 292, sx: 19, sy: 13, rot: 0.6, n: 26,
     items: "ODE models, HillTau, FindSim; Parkinson's synaptic signalling at NCBS-TIFR" },
   { id: 'wetlab', label: 'Wet lab & QA', color: 'var(--c5)', cx: 44, cy: 50, sx: 15, sy: 11, rot: 0, n: 18,
@@ -128,10 +128,11 @@ export default function Hero() {
       <div className="wrap hero-grid">
         <div>
           <h1>Mayank Gandhi</h1>
-          <p className="hero-role">Computational biologist and bioinformatics engineer</p>
+          <p className="hero-role">Bioinformatics engineer and computational biologist</p>
           <p className="hero-lead">
-            I build sequencing pipelines, benchmark deconvolution methods, and rewrite slow bioinformatics tools in Rust.
-            Currently a computational biology co-op at Century Therapeutics and an MS Bioinformatics student at Northeastern University.
+            I build Python, R and Rust pipelines for bulk, single-cell, spatial and WGS data, test methods on real data before
+            trusting them, and ship tools others use: cellchatr on Bioconductor, doubletrs on CRAN, and an evaluated data layer for an LLM research agent.
+            Most recently a bioinformatics developer co-op at Century Therapeutics; MS Bioinformatics, Northeastern University (Dec 2026).
           </p>
           <div className="hero-actions">
             <a href="#projects" className="btn btn-solid">See my projects</a>

@@ -4,7 +4,8 @@ const links = [
   { label: 'GitHub', value: 'mayankgandhi13', href: 'https://github.com/mayankgandhi13' },
   { label: 'ORCID', value: '0009-0000-3448-9308', href: 'https://orcid.org/0009-0000-3448-9308' },
   { label: 'Substack', value: 'mynks.substack.com', href: 'https://mynks.substack.com' },
-  { label: 'Resume', value: 'Download PDF', href: '/MayankGandhi-Resume.pdf' },
+  { label: 'Resume', value: 'Download PDF (1 page)', href: '/MayankGandhi-Resume.pdf' },
+  { label: 'CV', value: 'Download PDF (full)', href: '/MayankGandhi-CV.pdf' },
 ]
 
 export default function Contact() {
@@ -13,7 +14,7 @@ export default function Contact() {
       <div className="wrap">
         <h2 className="h2">Contact</h2>
         <p className="intro">
-          I'm open to conversations about computational biology, bioinformatics engineering and sequencing pipeline roles. Email is the fastest way to reach me.
+          I'm open to conversations about bioinformatics engineering, computational biology and sequencing pipeline roles. Email is the fastest way to reach me.
         </p>
         <ul className="contact-list">
           {links.map(l => (

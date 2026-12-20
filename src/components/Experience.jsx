@@ -3,15 +3,15 @@ import Branches from './Branches'
 
 const experiences = [
   {
-    role: 'Computational Biology/Data Science, Quality Assurance Co-op',
+    role: 'Bioinformatics Developer Co-op, Computational Biology and AI',
     id: 'job-century',
     org: 'Century Therapeutics, Inc.',
     logo: '/logos/century-full.png',
     location: 'Boston, MA · Hybrid',
-    date: 'Jun 2026 – Present',
+    date: 'Jun 2026 – Dec 2026',
     color: 'var(--c1)',
-    desc: 'Building an end-to-end bulk RNA-seq deconvolution pipeline for cell-therapy product characterization, benchmarking reference-based and reference-free algorithms against in-silico synthetic mixtures of known cell-type proportions. Engineered single-cell reference atlases (QC, batch-aware integration, marker-based annotation) and showed that reference resolution, not algorithm choice, drives accuracy for transcriptionally similar subpopulations. Integrating multi-omics workflows into an internal agentic AI platform for LLM-driven interpretation, and extending the pipeline with an interpretable ML layer and self-serve visualization for bench scientists.',
-    tags: ['Bulk RNA-seq', 'Deconvolution', 'scRNA-seq Atlases', 'Agentic AI', 'Interpretable ML'],
+    desc: "Proposed, designed and built a reference-data layer that gives the company's containerized LLM research agent a pinned, queryable copy of public drug-gene databases (Python, PostgreSQL), with the data release stamped on every row so any answer traces to its source. A with/without evaluation suite showed it more than doubled the agent's pass rate, and transcript audits caught a check that passed empty answers. Built the Omics section of the internal data portal (Reflex, Plotly) so scientists can self-serve scRNA-seq, bulk and Visium inventories and QC, including a cellxgene viewer of an scVI-integrated atlas. Ran CellChat across an iPSC-derived differentiation timecourse (the result reversed the starting hypothesis, and its runtime led me to write cellchatr), benchmarked five bulk deconvolution methods and showed the synthetic ranking flips on real samples, and stress-tested biological claims by tracing a potency proxy and a pathway claim to compositional confounds.",
+    tags: ['LLM Agent Data', 'PostgreSQL', 'scRNA-seq', 'Spatial', 'Deconvolution', 'Reflex Dashboards'],
   },
   {
     role: 'Software Developer Intern — Technical Delivery, D&S IT',
@@ -21,7 +21,7 @@ const experiences = [
     location: 'Conshohocken, PA · Remote',
     date: 'Jun 2025 – Aug 2025',
     color: 'var(--c4)',
-    desc: 'Designed and shipped a Map Catalog UI (Angular, Spring Boot) that consolidated fragmented EDI transaction workflows onto a single platform, backed by Oracle SQL-driven data mapping (850, 810 and related X12 transactions) and automated QC reporting for healthcare supply-chain data exchange.',
+    desc: 'Designed and shipped a full-stack Map Catalog app (Angular, TypeScript, Spring Boot REST API over Oracle) that pulled scattered EDI transaction workflows into one searchable place. Built Oracle SQL data mapping for X12 healthcare transactions (850 purchase orders, 810 invoices and related sets) with automated QC reports that caught bad data before it moved downstream, and took changes through code review, testing and production release.',
     tags: ['Angular', 'Spring Boot', 'TypeScript', 'EDI / X12', 'Oracle SQL'],
   },
   {
@@ -32,7 +32,7 @@ const experiences = [
     location: 'Gandhinagar, India · Remote',
     date: 'Oct 2023 – Jan 2024',
     color: 'var(--c6)',
-    desc: 'Supported DataPandit, a no-code predictive analytics platform for pharma quality management, using Python.',
+    desc: 'Supported DataPandit, a no-code predictive analytics platform for pharmaceutical quality management, translating QA requirements into Python analytics workflows, and onboarded users to troubleshoot and interpret model outputs.',
     tags: ['Python', 'Predictive Analytics'],
   },
   {
@@ -43,7 +43,7 @@ const experiences = [
     location: 'Bengaluru, India',
     date: 'Jan 2023 – Aug 2023',
     color: 'var(--c2)',
-    desc: "Built and optimized biochemical signalling models of synapses in neurodegenerative disease, focusing on dopaminergic pathways in Parkinson's (ODEs, HillTau). Curated literature experiments to test wild-type and disease models with FindSim, and engineered reproducible pipelines in Bash and Python.",
+    desc: "Built and optimized ODE and HillTau models of dopaminergic synaptic signalling in Parkinson's disease, comparing healthy and disease versions to find cell-type-specific points of failure. Curated published experiments into quantitative benchmarks that FindSim scored model predictions against, and automated model runs, parameter optimization and validation in reproducible Bash and Python pipelines on the institute's HPC.",
     tags: ['ODE Modeling', 'HillTau', 'FindSim', 'Neuroscience', 'Python'],
   },
   {

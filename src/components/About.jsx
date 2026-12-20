@@ -6,8 +6,9 @@ export default function About() {
         <div className="about-top">
           <img className="portrait" src="/mayank-gandhi.jpg" alt="Portrait of Mayank Gandhi" width="280" height="350" />
           <div>
-            <p>I work at the intersection of biology, data science, and AI, using mathematical modeling, computational tools, and machine learning to decode biological systems, especially in genomics and transcriptomics. I started at the bench, with wet-lab projects in my bioengineering degree and pharma QA at Micro Labs, moved into ODE models of Parkinson's synapses at NCBS-TIFR, and today I build RNA-seq deconvolution pipelines at Century Therapeutics and rewrite slow bioinformatics tools in Rust.</p>
-            <p>I care about making complex data usable, whether that's a benchmarking framework a team can trust or a dashboard a bench scientist can explore on their own. I'm currently building a multi-omics model for antibiotic resistance prediction, and I'm always happy to connect about computational biology and bioinformatics engineering roles.</p>
+            <p>I'm a bioinformatics engineer who builds sequencing analysis pipelines and cares a lot about whether their results can be trusted. My path started at the bench doing pharmaceutical QA at Micro Labs, moved into modeling Parkinson's synaptic signaling at NCBS-TIFR, and most recently ran through bulk, single-cell and spatial transcriptomics at Century Therapeutics, where I built analysis pipelines, method benchmarks, dashboards, and reference data for an AI research agent.</p>
+            <p>When existing tools are too slow or too memory-hungry, I rewrite their core in Rust as R and Python packages: doubletrs is on CRAN, and cellchatr was accepted into Bioconductor. Lately I'm building SeqSentinel, which catches silent errors in genomics analyses before they become conclusions, and Seqly.bio, a platform that teaches bioinformatics through games.</p>
+            <p>I enjoy making complex data usable for people who don't code, whether that's through a dashboard, a clear write-up, or an AI tool built into their workflow. I'm always happy to connect about bioinformatics engineering and computational biology roles.</p>
           </div>
         </div>
       </div>
