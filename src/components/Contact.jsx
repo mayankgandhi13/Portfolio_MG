@@ -5,6 +5,7 @@ const links = [
   { label: 'ORCID', value: '0009-0000-3448-9308', href: 'https://orcid.org/0009-0000-3448-9308' },
   { label: 'Substack', value: 'mynks.substack.com', href: 'https://mynks.substack.com' },
   { label: 'Resume', value: 'Download PDF', href: '/MayankGandhi-Resume.pdf' },
+  { label: 'CV', value: 'Download PDF', href: '/MayankGandhi-CV.pdf' },
 ]
 
 export default function Contact() {

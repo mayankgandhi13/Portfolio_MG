@@ -7,11 +7,11 @@ const education = [
     field: 'Bioinformatics',
     school: 'Northeastern University',
     location: 'Boston, MA',
-    date: 'Sep 2024 – Present',
+    date: 'Sep 2024 – Dec 2026',
     gpa: '3.9 / 4.0',
     logo: '/logos/northeastern.png',
     mono: 'NU',
-    courses: 'Bioinformatics Programming, Computational Biology, Data Analytics, Genomics, Transcriptomics, Adv Statistics Deep Learning, AI in Healthcare,',
+    courses: 'Bioinformatics Programming, Computational Methods in Bioinformatics, Statistics for Bioinformatics, Data Mining and Machine Learning, Data Collection, Storage and Retrieval, Genomics, Transcriptomics, Ethics in Biological Research, The Biotechnology Enterprise',
   },
   {
     degree: 'Bachelor of Technology',
@@ -58,6 +58,7 @@ const certGroups = [
 ]
 
 const awards = [
+  'Sundai Boston × MIT Hack Day (Nov 2026)',
   'Smart India Hackathon 2022',
   'Best In Vedic Award',
 ]

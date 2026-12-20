@@ -27,6 +27,9 @@ const DEVICON = {
   SQL: 'postgresql/postgresql-original',
   PostgreSQL: 'postgresql/postgresql-original',
   Anaconda: 'anaconda/anaconda-original',
+  FastAPI: 'fastapi/fastapi-original',
+  WebAssembly: 'wasm/wasm-original',
+  pytest: 'pytest/pytest-original',
 }
 
 export function hasIcon(name) {

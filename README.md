@@ -1,43 +1,52 @@
 # Mayank Gandhi — Portfolio
 
-Personal portfolio website built with React + Vite, showcasing my work in bioinformatics, computational biology, and ML.
+Personal portfolio site for Mayank Gandhi, bioinformatics engineer and computational biologist.
 
-🌐 **Live site:** https://mayank-gandhi.vercel.app
+**Live site:** https://mayank-gandhi.vercel.app
 
-## Tech Stack
+## Tech stack
 
-- React + Vite
-- Framer Motion (animations)
-- D3.js (knowledge graph)
-- tsParticles (hero background)
-- GitHub Pages (deployment)
+- React 19 and Vite
+- Plain CSS (`src/index.css`) with light and dark themes; no UI or animation libraries
+- Figures (UMAP scatter, career branches, periodic table) are hand-written SVG and CSS grid in React
+- Tool icons from [Devicon](https://devicon.dev) via the jsDelivr CDN, with monogram fallbacks
+- Matomo analytics (`index.html`)
+- Deployed on Vercel
 
 ## Sections
 
-- Hero — animated particle network + DNA helix + typewriter
-- About — research background and interests
-- Skills — animated skill bars across 6 categories
-- Map — interdisciplinary knowledge graph
-- Experience — timeline of research and industry roles
-- Projects — terminal-style interactive project cards
-- Education — degrees, coursework, certifications, awards
-- Contact — email, LinkedIn, GitHub, ORCID, resume
+Each section is a component in `src/components/`, with its content kept as data arrays at the top of the file.
 
-## Run Locally
+| Section | Component | Content |
+| --- | --- | --- |
+| Hero | `Hero.jsx` | Intro, plus Figure 1: the toolkit drawn as a UMAP, one cluster per domain |
+| About | `About.jsx` | Background and current work |
+| Experience | `Experience.jsx`, `Branches.jsx`, `Timeline.jsx` | Earlier roles as branches feeding the latest one, then role cards |
+| Projects | `Projects.jsx`, `Icon.jsx` | Filterable project carousel with stats and workflow steps |
+| Skills | `Skills.jsx` | Periodic table of skills, grouped into s, d, p and f blocks |
+| Involvement | `Involvement.jsx` | Leadership and student organizations |
+| Education | `Education.jsx`, `Certs.jsx` | Degrees, coursework, certifications and awards |
+| Contact | `Contact.jsx` | Email, LinkedIn, GitHub, ORCID, Substack, resume and CV |
+
+The resume and CV PDFs are served from `public/` (`MayankGandhi-Resume.pdf`, `MayankGandhi-CV.pdf`).
+
+## Run locally
+
 ```bash
 npm install
-npm run dev
+npm run dev      # dev server
+npm run build    # production build in dist/
+npm run preview  # serve the build
+npm run lint     # ESLint
 ```
 
 ## Deploy
-```bash
-npm run deploy
-```
+
+Hosted on Vercel, which runs `npm run build` and serves `dist/`.
 
 ## Contact
 
-- Email: 135.mayankgandhi@gmail.com
-- LinkedIn: linkedin.com/in/mayankgandhi0713
-- GitHub: github.com/mayankgandhi13
-- ORCID: 0009-0000-3448-9308
-EOF
+- Email: gandhi.may@northeastern.edu
+- LinkedIn: [linkedin.com/in/mayankgandhi0713](https://linkedin.com/in/mayankgandhi0713)
+- GitHub: [github.com/mayankgandhi13](https://github.com/mayankgandhi13)
+- ORCID: [0009-0000-3448-9308](https://orcid.org/0009-0000-3448-9308)
