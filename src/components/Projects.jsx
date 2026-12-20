@@ -69,6 +69,7 @@ const projects = [
     fullName: 'SeqSentinel — Catching Silent Errors in Genomics Analyses',
     desc: 'A research prototype that detects silent scientific errors in bulk RNA-seq analyses: code that runs and gives plausible output while the conclusions are wrong, such as normalized counts passed to DESeq2, swapped samples, uncorrected p-values, gene names turned into dates, flipped contrasts and unmodelled batch effects. It combines static code analysis, input-data checks and an optional Claude agent with data tools. A planted-bug benchmark runs every bug beside its clean twin with pydeseq2 to measure its real effect; the rules engine caught every case of three error types with zero false alarms on controls. LLM baselines are pre-registered, with hypotheses, metrics and a held-out test split fixed before any run.',
     stack: ['Python', 'pytest', 'pydeseq2', 'Anthropic API (Claude)', 'ruff', 'mypy'],
+    github: 'https://github.com/mayankgandhi13/Seqsentinel',
     lines: [
       '> Parsing the analysis script (static checks)...',
       '> Checking input data: raw counts? sample labels?',
@@ -85,6 +86,7 @@ const projects = [
     fullName: 'Bloodwork to Action — Diabetes Follow-Up Plans, Sundai × MIT Hack Day (team)',
     desc: 'Team hackathon project: a decision-support tool that turns a blood panel into a ranked, dated follow-up plan with a guideline citation on every action. I built the core backend: a lab-value normalizer (units, CKD-EPI 2021 eGFR), a CSV rule engine with a safe expression evaluator covering ADA, USPSTF, KDIGO and AHA/ACC guidelines, the planner and FastAPI endpoints, and PubMed-verified evidence linked to each rule. I also built an LLM grader that extracts actions from a clinician\'s free-text plan with schema-validated structured outputs and scores them against the rule plan, and analyzed NHANES with survey weights, benchmarking a decision tree against ADA and USPSTF screening criteria.',
     stack: ['Python', 'FastAPI', 'pandas', 'scikit-learn', 'Claude API', 'NHANES', 'pytest'],
+    github: 'https://github.com/mayankgandhi13/SundAI-Bloodwork-Evaluation',
     lines: [
       '> Normalizing lab values (units, CKD-EPI 2021 eGFR)...',
       '> Evaluating ADA, USPSTF, KDIGO, AHA/ACC rules...',
@@ -100,6 +102,7 @@ const projects = [
     fullName: 'nextflow-fastq-qc — FASTQ Quality Control in Nextflow',
     desc: 'A Nextflow DSL2 pipeline that computes per-sample FASTQ statistics (read count, length, GC content, mean Phred quality, and percent of bases above a quality threshold) from a samplesheet, summarizes them into a TSV and HTML report, and optionally runs FastQC and MultiQC.',
     stack: ['Nextflow (DSL2)', 'Python', 'FastQC', 'MultiQC', 'Docker', 'Conda'],
+    github: 'https://github.com/mayankgandhi13/nextflow-fastq-qc',
     lines: [
       '> Reading samplesheet...',
       '> Per-sample read count, length, GC, mean Phred...',
@@ -116,6 +119,7 @@ const projects = [
     fullName: 'Seqly.bio — Bioinformatics Learning Games',
     desc: 'A platform where students learn bioinformatics through games that simulate real analyses, from restriction digests to DESeq2 and scRNA-seq, each ending with the real code. I built the Rust simulation engine, compiled to WebAssembly, with two deterministic games that match natively and in WASM, property tests across 150 seeds, and a CI content checker.',
     stack: ['Rust', 'WebAssembly', 'serde', 'property testing', 'CI'],
+    github: 'https://github.com/mayankgandhi13/Bigfly',
     lines: [
       '> Building the Rust simulation engine...',
       '> Compiling to WebAssembly...',
