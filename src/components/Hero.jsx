@@ -6,7 +6,7 @@ const H = 340
 // Each cluster is a domain of work; each point stands for a tool, method or dataset.
 const clusters = [
   { id: 'rnaseq', label: 'Bulk & single-cell RNA-seq', color: 'var(--c1)', cx: 130, cy: 118, sx: 46, sy: 28, rot: 0.35, n: 110,
-    items: 'Seurat, Scanpy, scVI, Harmony, CellChat, Cell Ranger, 10x Visium, Xenium, cell2location, Squidpy, Kallisto, DESeq2, pydeseq2, edgeR, limma, MuSiC2, BayesPrism, DWLS, CIBERSORTx, clusterProfiler, fgsea, scGPT, Geneformer' },
+    items: 'Seurat, Scanpy, scVI, Harmony, CellChat, Cell Ranger, 10x Visium, Xenium, CosMx, cell2location, Squidpy, Kallisto, DESeq2, pydeseq2, edgeR, limma, MuSiC2, BayesPrism, DWLS, CIBERSORTx, clusterProfiler, fgsea, scGPT, Geneformer' },
   { id: 'rust', label: 'Rust tooling', color: 'var(--c2)', cx: 305, cy: 92, sx: 30, sy: 19, rot: -0.3, n: 58,
     items: 'rayon, extendr, PyO3, sprs, hnsw_rs, serde, WebAssembly; cellchatr, doubletrs, gliph2-rs, scqc, the Seqly.bio engine' },
   { id: 'pipelines', label: 'Pipelines & HPC', color: 'var(--c6)', cx: 256, cy: 210, sx: 36, sy: 20, rot: 0.2, n: 64,
